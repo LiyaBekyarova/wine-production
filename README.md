@@ -1,10 +1,8 @@
 # wine-production
 Spring Boot winery management system: grape and bottle inventory, wine recipes, optimal bottling, date-range reports, low-stock alerts and role-based access for admins, winemakers and warehouse keepers.
-# 🍷 Winery Production Management System
+# Winery Production Management System 🍷
 
 A Spring Boot information system for organizing wine production, from grape intake to bottling. It tracks grape varieties, bottle stock and finished wines, and warns when supplies run low.
-
-> Course project for **[Course name]**, [University name], [Faculty], [Department].
 
 ---
 
@@ -34,8 +32,7 @@ A Spring Boot information system for organizing wine production, from grape inta
 - Critical minimum and out-of-stock alerts for bottle types
 
 ### AI feature
-[Describe your AI feature here, for example: forecasting when grape or bottle stock will hit the critical minimum based on past consumption, or an assistant that answers questions about stock and production.] It is available from the user interface.
-
+--
 ---
 
 ## Tech stack
