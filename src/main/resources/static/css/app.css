@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #faf8f6; }
+header { background: #6b1d2a; color: #fff; padding: 12px 24px; display: flex; gap: 24px; align-items: center; }
+header a, header button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+header .spacer { flex: 1; }
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+form.stacked { display: grid; gap: 12px; max-width: 360px; }
+input, select { padding: 8px; font: inherit; }
+button.primary { padding: 8px 16px; background: #6b1d2a; color: #fff; border: 0; cursor: pointer; font: inherit; }
+.error { color: #b00020; font-size: 0.9em; }

@@ -1,5 +1,3 @@
-# wine-production
-Spring Boot winery management system: grape and bottle inventory, wine recipes, optimal bottling, date-range reports, low-stock alerts and role-based access for admins, winemakers and warehouse keepers.
 # Winery Production Management System 🍷
 
 A Spring Boot information system for organizing wine production, from grape intake to bottling. It tracks grape varieties, bottle stock and finished wines, and warns when supplies run low.
@@ -37,14 +35,42 @@ A Spring Boot information system for organizing wine production, from grape inta
 
 ## Tech stack
 
-- **Java [17/21]**, **Spring Boot**
+- **Java 25**, **Spring Boot 4.1** (Maven)
 - **Spring Data JPA / Hibernate**
 - **Spring Security** (role-based access)
-- **[PostgreSQL / MySQL]**
-- **[Thymeleaf / React / ...]** for the UI
+- **PostgreSQL** (H2 in memory for tests)
+- **Thymeleaf** for the UI
 - **Log4j2** for event logging
-- **JUnit 5**, **Mockito**, **Spring Boot Test** for testing
-- **springdoc-openapi (Swagger UI)** for API documentation
-- **Maven** / **Gradle**
+- **JUnit 5**, **Spring Boot Test**, **MockMvc** for testing
 
 ---
+
+## Running
+
+```bash
+docker compose up -d      # PostgreSQL on localhost:5432 (winery / winery)
+./mvnw spring-boot:run    # http://localhost:8080
+```
+
+On first start an administrator `admin` / `admin` is created
+(override with the `ADMIN_USERNAME` and `ADMIN_PASSWORD` environment variables).
+
+```bash
+./mvnw test               # uses in-memory H2, Docker is not needed
+```
+
+Events are logged to the console and to `logs/winery.log`.
+
+## Project structure
+
+Layered MVC architecture in package `com.winery`:
+
+| Package      | Contents                                               |
+|--------------|--------------------------------------------------------|
+| `model`      | JPA entities                                           |
+| `repository` | Spring Data JPA repositories                           |
+| `service`    | business logic                                         |
+| `web`        | controllers and forms; views in `resources/templates`  |
+| `config`     | security, initial data                                 |
+
+The development plan is in [docs/PLAN.md](docs/PLAN.md).

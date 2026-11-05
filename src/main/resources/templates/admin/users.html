@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Потребители')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1>Потребители</h1>
+    <table>
+        <thead>
+        <tr><th>Потребителско име</th><th>Име</th><th>Роля</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.fullName}"></td>
+            <td th:text="${u.role.label}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Нов потребител</h2>
+    <form class="stacked" th:action="@{/admin/users}" th:object="${userForm}" method="post">
+        <label>Потребителско име <input type="text" th:field="*{username}"></label>
+        <span class="error" th:errors="*{username}"></span>
+        <label>Име <input type="text" th:field="*{fullName}"></label>
+        <span class="error" th:errors="*{fullName}"></span>
+        <label>Парола <input type="password" th:field="*{password}"></label>
+        <span class="error" th:errors="*{password}"></span>
+        <label>Роля
+            <select th:field="*{role}">
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}"></option>
+            </select>
+        </label>
+        <span class="error" th:errors="*{role}"></span>
+        <button class="primary" type="submit">Създай</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Производство на вина'">Производство на вина</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="header">
+    <a th:href="@{/}"><strong>Производство на вина</strong></a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Потребители</a>
+    <span class="spacer"></span>
+    <span sec:authentication="name">потребител</span>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Изход</button>
+    </form>
+</header>
+</body>
+</html>

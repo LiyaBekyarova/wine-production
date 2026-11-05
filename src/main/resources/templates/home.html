@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Начало')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1>Начало</h1>
+    <p>Здравейте, <span sec:authentication="name">потребител</span>.</p>
+    <ul>
+        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/users}">Управление на потребители</a></li>
+    </ul>
+</main>
+</body>
+</html>
