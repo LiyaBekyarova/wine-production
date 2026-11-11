@@ -9,6 +9,8 @@
 <body>
 <header th:fragment="header">
     <a th:href="@{/}"><strong>Производство на вина</strong></a>
+    <a sec:authorize="hasAnyRole('ADMIN','WAREHOUSE_KEEPER')" th:href="@{/warehouse}">Склад</a>
+    <a sec:authorize="hasAnyRole('ADMIN','OPERATOR')" th:href="@{/wines}">Вина</a>
     <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Потребители</a>
     <span class="spacer"></span>
     <span sec:authentication="name">потребител</span>
@@ -16,5 +18,9 @@
         <button type="submit">Изход</button>
     </form>
 </header>
+<div th:fragment="messages">
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+</div>
 </body>
 </html>

@@ -6,18 +6,21 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
 import com.winery.service.UserService;
+import com.winery.service.WarehouseService;
 
 @Component
-public class AdminInitializer implements ApplicationRunner {
+public class DataInitializer implements ApplicationRunner {
 
     private final UserService userService;
+    private final WarehouseService warehouseService;
     private final String username;
     private final String password;
 
-    public AdminInitializer(UserService userService,
+    public DataInitializer(UserService userService, WarehouseService warehouseService,
             @Value("${app.admin.username}") String username,
             @Value("${app.admin.password}") String password) {
         this.userService = userService;
+        this.warehouseService = warehouseService;
         this.username = username;
         this.password = password;
     }
@@ -25,5 +28,6 @@ public class AdminInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         userService.ensureAdminExists(username, password);
+        warehouseService.ensureBottleTypesExist();
     }
 }

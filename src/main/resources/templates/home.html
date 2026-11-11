@@ -8,6 +8,8 @@
     <p>Здравейте, <span sec:authentication="name">потребител</span>.</p>
     <ul>
         <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/users}">Управление на потребители</a></li>
+        <li sec:authorize="hasAnyRole('ADMIN','WAREHOUSE_KEEPER')"><a th:href="@{/warehouse}">Склад: грозде и бутилки</a></li>
+        <li sec:authorize="hasAnyRole('ADMIN','OPERATOR')"><a th:href="@{/wines}">Вина и рецепти</a></li>
     </ul>
 </main>
 </body>

@@ -1,5 +1,6 @@
 package com.winery.model;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +24,9 @@ public class WineType {
     @Column(nullable = false, unique = true, length = 100)
     private String name;
 
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal bulkLiters = BigDecimal.ZERO;
+
     @OneToMany(mappedBy = "wineType", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<WineRecipeItem> recipe = new ArrayList<>();
 
@@ -39,6 +43,20 @@ public class WineType {
 
     public String getName() {
         return name;
+    }
+
+    public BigDecimal getBulkLiters() {
+        return bulkLiters;
+    }
+
+    public void setBulkLiters(BigDecimal bulkLiters) {
+        this.bulkLiters = bulkLiters;
+    }
+
+    public BigDecimal getLitersPerBatch() {
+        return recipe.stream()
+                .map(i -> i.getQuantityKg().multiply(i.getGrapeVariety().getWineYieldLitersPerKg()))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     public List<WineRecipeItem> getRecipe() {
