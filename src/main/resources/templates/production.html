@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Производство')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1>Производство и бутилиране</h1>
+    <div th:replace="~{layout :: messages}"></div>
+    <p class="muted" th:if="${wines.isEmpty()}">Първо създайте тип вино с рецепта.</p>
+
+    <th:block th:unless="${wines.isEmpty()}">
+        <h2>Производство</h2>
+        <form class="stacked" th:action="@{/production/produce}" method="post">
+            <label>Вино
+                <select name="wineTypeId">
+                    <option th:each="w : ${wines}" th:value="${w.id}"
+                            th:text="${w.name} + ' (' + ${#numbers.formatDecimal(w.litersPerBatch, 1, 2)} + ' л от партида)'"></option>
+                </select>
+            </label>
+            <label>Брой партиди <input type="number" name="batches" min="1" step="1" value="1" required></label>
+            <button class="primary" type="submit">Произведи</button>
+        </form>
+
+        <h2>Бутилиране</h2>
+        <form class="stacked" th:action="@{/production/bottling/suggest}" method="post">
+            <label>Вино
+                <select name="wineTypeId">
+                    <option th:each="w : ${wines}" th:value="${w.id}" th:selected="${w.id == planWineTypeId}"
+                            th:text="${w.name} + ' (небутилирано: ' + ${w.bulkLiters} + ' л)'"></option>
+                </select>
+            </label>
+            <label>Литри за бутилиране
+                <input type="number" name="liters" min="0.001" step="0.001" required th:value="${planLiters}">
+            </label>
+            <button class="primary" type="submit">Изчисли оптимално запълване</button>
+        </form>
+
+        <th:block th:if="${plan}">
+            <h3>Предложено разпределение</h3>
+            <p>
+                Ще се бутилират <strong th:text="${plan.filledMl} + ' ml'"></strong>,
+                остават небутилирани <strong th:text="${planLeftoverMl} + ' ml'"></strong>.
+                Можете да коригирате броя преди потвърждение.
+            </p>
+            <form class="stacked" th:action="@{/production/bottling}" method="post">
+                <input type="hidden" name="wineTypeId" th:value="${planWineTypeId}">
+                <label th:each="b : ${bottles}">
+                    <span th:text="${b.volumeMl} + ' ml (налични: ' + ${b.quantity} + ')'"></span>
+                    <input type="number" th:name="'count_' + ${b.id}" min="0" step="1" th:max="${b.quantity}"
+                           th:value="${plan.bottlesByVolumeMl[b.volumeMl]}">
+                </label>
+                <button class="primary" type="submit">Бутилирай</button>
+            </form>
+        </th:block>
+    </th:block>
+
+    <h2>Бутилирани вина</h2>
+    <p class="muted" th:if="${bottledStock.isEmpty()}">Още няма бутилирано вино.</p>
+    <table th:unless="${bottledStock.isEmpty()}">
+        <thead>
+        <tr><th>Вино</th><th>Бутилка</th><th>Наличност, бр.</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${bottledStock}">
+            <td th:text="${s.wineType.name}"></td>
+            <td th:text="${s.bottleType.volumeMl} + ' ml'"></td>
+            <td th:text="${s.quantity}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
