@@ -12,6 +12,8 @@
     <a sec:authorize="hasAnyRole('ADMIN','WAREHOUSE_KEEPER')" th:href="@{/warehouse}">Склад</a>
     <a sec:authorize="hasAnyRole('ADMIN','OPERATOR')" th:href="@{/wines}">Вина</a>
     <a sec:authorize="hasAnyRole('ADMIN','OPERATOR')" th:href="@{/production}">Производство</a>
+    <a th:href="@{/reports}">Справки</a>
+    <a th:href="@{/notifications}">Известия<span th:if="${alertCount > 0}" th:text="' (' + ${alertCount} + ')'"></span></a>
     <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Потребители</a>
     <span class="spacer"></span>
     <span sec:authentication="name">потребител</span>

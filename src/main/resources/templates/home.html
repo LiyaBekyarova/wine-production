@@ -6,11 +6,17 @@
 <main>
     <h1>Начало</h1>
     <p>Здравейте, <span sec:authentication="name">потребител</span>.</p>
+    <p th:if="${alertCount > 0}">
+        <span class="badge out" th:text="${alertCount}"></span>
+        <a th:href="@{/notifications}">наличности са под критичния минимум или липсват</a>
+    </p>
     <ul>
         <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/users}">Управление на потребители</a></li>
         <li sec:authorize="hasAnyRole('ADMIN','WAREHOUSE_KEEPER')"><a th:href="@{/warehouse}">Склад: грозде и бутилки</a></li>
         <li sec:authorize="hasAnyRole('ADMIN','OPERATOR')"><a th:href="@{/wines}">Вина и рецепти</a></li>
         <li sec:authorize="hasAnyRole('ADMIN','OPERATOR')"><a th:href="@{/production}">Производство и бутилиране</a></li>
+        <li><a th:href="@{/reports}">Справки за наличности по период</a></li>
+        <li><a th:href="@{/notifications}">Известия</a></li>
     </ul>
 </main>
 </body>

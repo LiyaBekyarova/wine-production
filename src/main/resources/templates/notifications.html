@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Известия')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1>Известия</h1>
+    <p class="muted" th:if="${alerts.isEmpty()}">Няма наличности под критичния минимум.</p>
+    <table th:unless="${alerts.isEmpty()}">
+        <thead>
+        <tr><th>Състояние</th><th>Артикул</th><th>Наличност</th><th>Критичен минимум</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${alerts}">
+            <td><span class="badge" th:classappend="${a.level.name() == 'OUT_OF_STOCK'} ? 'out'"
+                      th:text="${a.level.label}"></span></td>
+            <td th:text="${a.item}"></td>
+            <td th:text="${a.quantity.stripTrailingZeros().toPlainString()} + ' ' + ${a.unit}"></td>
+            <td th:text="${a.minimum.stripTrailingZeros().toPlainString()} + ' ' + ${a.unit}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

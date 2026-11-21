@@ -21,7 +21,7 @@ import com.winery.model.Role;
 import com.winery.repository.UserRepository;
 
 @SpringBootTest
-class AdminUserControllerTests {
+class AccessControlTests {
 
     @Autowired
     private WebApplicationContext context;
@@ -45,6 +45,22 @@ class AdminUserControllerTests {
     void operatorCannotOpenUserManagement() throws Exception {
         mvc.perform(get("/admin/users").with(user("op").roles("OPERATOR")))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void rolesSeeOnlyTheirModules() throws Exception {
+        mvc.perform(get("/warehouse").with(user("op").roles("OPERATOR"))).andExpect(status().isForbidden());
+        mvc.perform(get("/production").with(user("wk").roles("WAREHOUSE_KEEPER"))).andExpect(status().isForbidden());
+        mvc.perform(get("/wines").with(user("wk").roles("WAREHOUSE_KEEPER"))).andExpect(status().isForbidden());
+
+        mvc.perform(get("/warehouse").with(user("wk").roles("WAREHOUSE_KEEPER"))).andExpect(status().isOk());
+        mvc.perform(get("/wines").with(user("op").roles("OPERATOR"))).andExpect(status().isOk());
+        mvc.perform(get("/production").with(user("op").roles("OPERATOR"))).andExpect(status().isOk());
+        for (String role : new String[] {"ADMIN", "OPERATOR", "WAREHOUSE_KEEPER"}) {
+            mvc.perform(get("/").with(user("u").roles(role))).andExpect(status().isOk());
+            mvc.perform(get("/reports").with(user("u").roles(role))).andExpect(status().isOk());
+            mvc.perform(get("/notifications").with(user("u").roles(role))).andExpect(status().isOk());
+        }
     }
 
     @Test

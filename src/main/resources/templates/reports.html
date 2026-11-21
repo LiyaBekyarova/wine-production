@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Справки')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1>Справки за наличности</h1>
+    <div th:replace="~{layout :: messages}"></div>
+
+    <form class="inline" th:action="@{/reports}" method="get">
+        <select name="type" aria-label="вид справка">
+            <option th:each="t : ${types}" th:value="${t}" th:text="${t.label}" th:selected="${t == type}"></option>
+        </select>
+        <label>от <input type="date" name="from" th:value="${from}" style="width:auto" required></label>
+        <label>до <input type="date" name="to" th:value="${to}" style="width:auto" required></label>
+        <button class="primary" type="submit">Покажи</button>
+    </form>
+
+    <th:block th:if="${rows != null}">
+        <p class="muted" th:if="${rows.isEmpty()}">Няма движения до края на избрания период.</p>
+        <table th:unless="${rows.isEmpty()}">
+            <thead>
+            <tr>
+                <th th:text="${type.label}"></th>
+                <th th:text="'Начална наличност, ' + ${type.unit}"></th>
+                <th>Постъпили</th>
+                <th>Изразходвани</th>
+                <th th:text="'Крайна наличност, ' + ${type.unit}"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rows}">
+                <td th:text="${r.item}"></td>
+                <td th:text="${r.opening.stripTrailingZeros().toPlainString()}"></td>
+                <td th:text="${r.received.stripTrailingZeros().toPlainString()}"></td>
+                <td th:text="${r.consumed.stripTrailingZeros().toPlainString()}"></td>
+                <td th:text="${r.closing.stripTrailingZeros().toPlainString()}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </th:block>
+</main>
+</body>
+</html>
