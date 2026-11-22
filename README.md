@@ -35,7 +35,7 @@ A Spring Boot information system for organizing wine production, from grape inta
 
 ## Tech stack
 
-- **Java 25**, **Spring Boot 4.1** (Maven)
+- **Java 25**, **Spring Boot 4.2** (Maven)
 - **Spring Data JPA / Hibernate**
 - **Spring Security** (role-based access)
 - **PostgreSQL** (H2 in memory for tests)
