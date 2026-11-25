@@ -30,7 +30,7 @@ A Spring Boot information system for organizing wine production, from grape inta
 - Critical minimum and out-of-stock alerts for bottle types
 
 ### AI feature
---
+- **Stock depletion forecast**: a linear regression over the last 60 days of stock movements predicts the date on which each grape variety or bottle type will reach its critical minimum. Shown on the Notifications page.
 ---
 
 ## Tech stack

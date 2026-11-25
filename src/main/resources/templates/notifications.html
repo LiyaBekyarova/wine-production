@@ -20,6 +20,29 @@
         </tr>
         </tbody>
     </table>
+
+    <h2>Прогноза за изчерпване</h2>
+    <p class="muted">
+        Изчислява се с линейна регресия върху наличностите от последните 60 дни и показва кога
+        артикулът се очаква да достигне критичния си минимум при същия темп на разход.
+    </p>
+    <p class="muted" th:if="${forecasts.isEmpty()}">
+        Няма артикули с низходящ тренд или още няма достатъчно движения за прогноза.
+    </p>
+    <table th:unless="${forecasts.isEmpty()}">
+        <thead>
+        <tr><th>Артикул</th><th>Наличност</th><th>Критичен минимум</th><th>Тренд на ден</th><th>Очаквана дата</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="f : ${forecasts}">
+            <td th:text="${f.item}"></td>
+            <td th:text="${f.quantity} + ' ' + ${f.unit}"></td>
+            <td th:text="${f.minimum} + ' ' + ${f.unit}"></td>
+            <td th:text="${f.dailyChange} + ' ' + ${f.unit}"></td>
+            <td th:text="${#temporals.format(f.expectedDate, 'dd.MM.yyyy')} + ' (след ' + ${f.daysLeft} + ' дни)'"></td>
+        </tr>
+        </tbody>
+    </table>
 </main>
 </body>
 </html>
