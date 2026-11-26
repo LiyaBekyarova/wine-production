@@ -6,9 +6,9 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import com.winery.model.BottleType;
-import com.winery.model.BottledWineStock;
-import com.winery.model.WineType;
+import com.winery.entity.BottleType;
+import com.winery.entity.BottledWineStock;
+import com.winery.entity.WineType;
 
 public interface BottledWineStockRepository extends JpaRepository<BottledWineStock, Long> {
 

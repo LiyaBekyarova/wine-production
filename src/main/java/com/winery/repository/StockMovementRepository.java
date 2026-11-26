@@ -7,8 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.winery.model.ItemType;
-import com.winery.model.StockMovement;
+import com.winery.entity.ItemType;
+import com.winery.entity.StockMovement;
 
 public interface StockMovementRepository extends JpaRepository<StockMovement, Long> {
 

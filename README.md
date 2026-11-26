@@ -36,11 +36,13 @@ A Spring Boot information system for organizing wine production, from grape inta
 ## Tech stack
 
 - **Java 25**, **Spring Boot 4.2** (Maven)
-- **Spring Data JPA / Hibernate**
-- **Spring Security** (role-based access)
-- **PostgreSQL** (H2 in memory for tests)
-- **Thymeleaf** for the UI
+- **REST API** with `ResponseEntity`, request/response **DTOs**, **Lombok** and **ModelMapper**
+- **Bean Validation** with a custom validator and a global exception handler
+- **Spring Data JPA / Hibernate**, **PostgreSQL** (H2 in memory for tests)
+- **Spring Security** with **JWT** and method-level role checks
+- **HTML, CSS and JavaScript** single-page UI served by the application
 - **Log4j2** for event logging
+- **springdoc-openapi (Swagger UI)** for API documentation
 - **JUnit 5**, **Spring Boot Test**, **MockMvc** for testing
 
 ---
@@ -53,7 +55,10 @@ docker compose up -d      # PostgreSQL on localhost:5432 (winery / winery)
 ```
 
 On first start an administrator `admin` / `admin` is created
-(override with the `ADMIN_USERNAME` and `ADMIN_PASSWORD` environment variables).
+(override with the `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_EMAIL` environment variables).
+Set `JWT_SECRET` to a Base64 key of at least 32 bytes outside local development.
+
+The API documentation is at `http://localhost:8080/swagger-ui.html`.
 
 ```bash
 ./mvnw test               # uses in-memory H2, Docker is not needed
@@ -63,14 +68,21 @@ Events are logged to the console and to `logs/winery.log`.
 
 ## Project structure
 
-Layered MVC architecture in package `com.winery`:
+Layered architecture in package `com.winery`:
 
-| Package      | Contents                                               |
-|--------------|--------------------------------------------------------|
-| `model`      | JPA entities                                           |
-| `repository` | Spring Data JPA repositories                           |
-| `service`    | business logic                                         |
-| `web`        | controllers and forms; views in `resources/templates`  |
-| `config`     | security, initial data                                 |
+| Package      | Contents                                                    |
+|--------------|-------------------------------------------------------------|
+| `controller` | REST controllers                                            |
+| `dto`        | request and response objects                                |
+| `service`    | service interfaces, implementations in `service.impl`       |
+| `repository` | Spring Data JPA repositories                                |
+| `entity`     | JPA entities                                                |
+| `security`   | JWT provider, filter, entry point, `UserDetailsService`     |
+| `exception`  | custom exceptions and `GlobalExceptionHandler`              |
+| `validation` | custom validators                                           |
+| `util`       | bottle allocation and linear regression                     |
+| `config`     | security, ModelMapper, initial data                         |
+
+The UI is in `src/main/resources/static`.
 
 The development plan is in [docs/PLAN.md](docs/PLAN.md).

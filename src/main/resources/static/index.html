@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Производство на вина</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<section id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card">
+        <h1>Производство на вина</h1>
+        <p class="muted">Влезте с вашия акаунт</p>
+        <label>Потребителско име
+            <input type="text" name="username" required autofocus autocomplete="username">
+        </label>
+        <label>Парола
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <p id="login-error" class="error" hidden></p>
+        <button class="primary" type="submit">Вход</button>
+    </form>
+</section>
+
+<div id="app-view" class="shell" hidden>
+    <aside class="sidebar">
+        <div class="brand">Винарна</div>
+        <nav id="nav"></nav>
+        <div class="user">
+            <div id="user-name"></div>
+            <div id="user-role" class="muted"></div>
+            <button id="logout" type="button">Изход</button>
+        </div>
+    </aside>
+    <main>
+        <header class="topbar">
+            <h1 id="page-title"></h1>
+        </header>
+        <div id="content"></div>
+    </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
