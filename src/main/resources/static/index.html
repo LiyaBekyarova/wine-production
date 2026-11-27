@@ -3,44 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Производство на вина</title>
+    <title>Winery — Управление на винопроизводство</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;800&family=Prata&display=swap">
     <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
 <section id="login-view" class="login" hidden>
-    <form id="login-form" class="login-card">
-        <h1>Производство на вина</h1>
-        <p class="muted">Влезте с вашия акаунт</p>
-        <label>Потребителско име
-            <input type="text" name="username" required autofocus autocomplete="username">
+    <img class="login-art" src="/img/cellar.svg" alt="">
+    <div class="login-fade"></div>
+    <div class="login-brand">
+        <span class="mark"><span class="i" style="--icon:url(/img/icons/wine.svg)"></span></span>
+        <span class="title">Winery</span>
+    </div>
+    <form id="login-form" class="login-card" novalidate>
+        <div class="login-heading">
+            <p class="overline">Добре дошли</p>
+            <h1 class="display">Вход в системата</h1>
+            <p class="muted">Въведете потребителското си име и парола, за да продължите.</p>
+        </div>
+        <div id="login-error" class="inline-alert inline-alert-danger" role="alert" hidden>
+            <span class="i" style="--icon:url(/img/icons/alert-circle.svg)"></span>
+            <span>Грешно потребителско име или парола. Опитайте отново.</span>
+        </div>
+        <label class="field" data-field="username">
+            <span class="field-label">Потребителско име</span>
+            <span class="control">
+                <input type="text" name="username" required autocomplete="username" autofocus>
+                <span class="i err-icon" style="--icon:url(/img/icons/alert-circle.svg)"></span>
+            </span>
+            <span class="helper"></span>
         </label>
-        <label>Парола
-            <input type="password" name="password" required autocomplete="current-password">
+        <label class="field" data-field="password">
+            <span class="field-label">Парола</span>
+            <span class="control">
+                <input type="password" name="password" required autocomplete="current-password">
+                <span class="i err-icon" style="--icon:url(/img/icons/alert-circle.svg)"></span>
+            </span>
+            <span class="helper"></span>
         </label>
-        <p id="login-error" class="error" hidden></p>
-        <button class="primary" type="submit">Вход</button>
+        <div class="login-options">
+            <label class="checkbox">
+                <input type="checkbox" name="remember" checked>
+                <span class="box"><span class="i" style="--icon:url(/img/icons/check.svg)"></span></span>
+                Запомни ме
+            </label>
+            <button type="button" id="forgot-password" class="link-btn">Забравена парола?</button>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Вход</button>
+        <p class="login-note">
+            <span class="i" style="--icon:url(/img/icons/lock.svg)"></span>
+            Достъпът се управлява от администратора
+        </p>
     </form>
 </section>
 
 <div id="app-view" class="shell" hidden>
     <aside class="sidebar">
-        <div class="brand">Винарна</div>
-        <nav id="nav"></nav>
-        <div class="user">
-            <div id="user-name"></div>
-            <div id="user-role" class="muted"></div>
-            <button id="logout" type="button">Изход</button>
+        <div class="logo">
+            <span class="mark"><span class="i" style="--icon:url(/img/icons/wine.svg)"></span></span>
+            <div class="logo-text">
+                <span class="title">Winery</span>
+                <span class="caption subtle">Изба, Производство</span>
+            </div>
+        </div>
+        <nav class="nav" aria-label="Основно меню">
+            <span class="nav-label">Меню</span>
+            <div id="nav-items" class="nav"></div>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="season">
+            <p class="section-title" id="season-title"></p>
+            <p class="caption muted">Беритбата е приключила. Следете критичните минимуми на склада.</p>
+        </div>
+        <div class="user-card">
+            <span class="avatar" id="user-initials"></span>
+            <div class="user-meta">
+                <span class="name" id="user-name"></span>
+                <span class="caption muted" id="user-role"></span>
+            </div>
+            <button id="logout" class="logout" type="button" title="Изход" aria-label="Изход">
+                <span class="i" style="--icon:url(/img/icons/logout.svg)"></span>
+            </button>
         </div>
     </aside>
-    <main>
-        <header class="topbar">
-            <h1 id="page-title"></h1>
-        </header>
-        <div id="content"></div>
-    </main>
+    <main id="content" class="main"></main>
 </div>
 
-<div id="toast" class="toast" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
 <script src="/js/app.js"></script>
 </body>
 </html>

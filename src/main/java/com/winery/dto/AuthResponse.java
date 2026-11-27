@@ -14,5 +14,6 @@ public class AuthResponse {
     private String accessToken;
     private String tokenType = "Bearer";
     private String username;
+    private String name;
     private List<String> roles;
 }

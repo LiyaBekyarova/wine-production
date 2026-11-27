@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 
 import com.winery.dto.AuthResponse;
 import com.winery.dto.LoginDto;
+import com.winery.entity.User;
+import com.winery.repository.UserRepository;
 import com.winery.security.JWTTokenProvider;
 import com.winery.service.AuthService;
 
@@ -22,10 +24,13 @@ public class AuthServiceImpl implements AuthService {
 
     private final AuthenticationManager authenticationManager;
     private final JWTTokenProvider jwtTokenProvider;
+    private final UserRepository userRepository;
 
-    public AuthServiceImpl(AuthenticationManager authenticationManager, JWTTokenProvider jwtTokenProvider) {
+    public AuthServiceImpl(AuthenticationManager authenticationManager, JWTTokenProvider jwtTokenProvider,
+            UserRepository userRepository) {
         this.authenticationManager = authenticationManager;
         this.jwtTokenProvider = jwtTokenProvider;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -44,6 +49,9 @@ public class AuthServiceImpl implements AuthService {
         AuthResponse authResponse = new AuthResponse();
         authResponse.setAccessToken(jwtTokenProvider.generateToken(authentication));
         authResponse.setUsername(authentication.getName());
+        authResponse.setName(userRepository.findByUsername(authentication.getName())
+                .map(User::getName)
+                .orElse(authentication.getName()));
         authResponse.setRoles(roles);
         log.info("User '{}' logged in", authentication.getName());
         return authResponse;

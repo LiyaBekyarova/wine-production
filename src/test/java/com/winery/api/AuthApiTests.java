@@ -33,6 +33,7 @@ class AuthApiTests extends ApiTestSupport {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
                 .andExpect(jsonPath("$.username").value("admin"))
+                .andExpect(jsonPath("$.name").value("Administrator"))
                 .andExpect(jsonPath("$.roles", contains("ROLE_ADMIN")));
     }
 
